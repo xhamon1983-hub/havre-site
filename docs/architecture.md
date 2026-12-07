@@ -25,6 +25,21 @@
     (kit-partage.jpg, kit-share-en.jpg) à refaire si le contenu change.
 - SEO : robots.txt (archive et pages de remerciement exclues), sitemap.xml,
   balises canonical et hreflang sur chaque page.
+- Animations (pages « Le projet » seulement) : bibliothèque Motion
+  (motion.dev, ex-Framer Motion), copiée dans le projet.
+  - assets/js/motion.min.js : Motion 15.0.1, réduit aux fonctions utilisées
+    (animate, inView, stagger, spring), 83 Ko. Aucun CDN, aucune dépendance
+    au chargement.
+  - assets/js/animations.js : nos animations (apparition au défilement,
+    Renardo qui respire, jauge qui glisse, courbe Pro qui se trace).
+    Elles sont désactivées si la personne a demandé « réduire les
+    animations » dans son système.
+  - Pour mettre Motion à jour, dans un dossier vide :
+    `npm install motion@<version> esbuild`, un fichier `entry.js` contenant
+    `export { animate, inView, stagger, spring } from "motion";`, puis
+    `npx esbuild entry.js --bundle --format=esm --minify --target=es2019
+    --legal-comments=inline --outfile=motion.min.js`, et copier le résultat
+    dans assets/js/.
 - Anciennes pages de l'app : archivées dans archive/maquettes-app-2025/
   (non liées, non indexées via _headers). Leurs anciennes adresses redirigent
   vers projet.html (voir _redirects).

@@ -1424,3 +1424,20 @@ h3 {
 .notfound .btn {
   margin-top: 24px;
 }
+
+/* ========== Animations (assets/js/animations.js) ==========
+   Quand le module d'animation est chargé et que la personne n'a pas demandé
+   « réduire les animations », les maquettes démarrent invisibles et
+   apparaissent en douceur au défilement. Sans JavaScript, tout reste visible. */
+
+.js-anim .screen-item,
+.js-anim .laptop {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.m-circle,
+.m-avatar,
+.m-mascot.selected span {
+  will-change: transform;
+}
